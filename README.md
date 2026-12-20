@@ -4,6 +4,8 @@ A hardware image-processing system in **Verilog** for the **Xilinx Spartan-3E (`
 
 Digital System Design project by **Muhammad Bilal**, Computer Engineering, COMSATS University Islamabad.
 
+📄 **Full project report:** [FPGA_Pipelined_Image_Processing_Report.pdf](docs/FPGA_Pipelined_Image_Processing_Report.pdf)
+
 ![System block diagram](images/system_block_diagram.png)
 
 *System block diagram from the project report: Input BRAM → Convolution Engine → Output BRAM → VGA Controller → Display, with 8-bit pixels and 14-bit addresses (2¹⁴ = 16,384 = 128 × 128).*
@@ -205,4 +207,4 @@ Generated ISE output — bitstream, netlists, place-and-route databases, caches,
 
 ## Author
 
-**Muhammad Bilal** — Computer Engineering, COMSATS University Islamabad. Digital System Design lab project, May 2026. Report figures are his own; the full lab report PDF is not published here because its title page carries university registration details.
+**Muhammad Bilal** — Computer Engineering, COMSATS University Islamabad. Digital System Design lab project, May 2026. The full project report is included at [docs/FPGA_Pipelined_Image_Processing_Report.pdf](docs/FPGA_Pipelined_Image_Processing_Report.pdf), and all figures in this README are from that report.

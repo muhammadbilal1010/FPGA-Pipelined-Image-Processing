@@ -1,0 +1,641 @@
+Release 14.5 - xst P.58f (nt)
+Copyright (c) 1995-2012 Xilinx, Inc.  All rights reserved.
+--> Parameter TMPDIR set to xst/projnav.tmp
+
+
+Total REAL time to Xst completion: 0.00 secs
+Total CPU time to Xst completion: 0.07 secs
+ 
+--> Parameter xsthdpdir set to xst
+
+
+Total REAL time to Xst completion: 0.00 secs
+Total CPU time to Xst completion: 0.07 secs
+ 
+--> Reading design: top.prj
+
+TABLE OF CONTENTS
+  1) Synthesis Options Summary
+  2) HDL Compilation
+  3) Design Hierarchy Analysis
+  4) HDL Analysis
+  5) HDL Synthesis
+     5.1) HDL Synthesis Report
+  6) Advanced HDL Synthesis
+     6.1) Advanced HDL Synthesis Report
+  7) Low Level Synthesis
+  8) Partition Report
+  9) Final Report
+	9.1) Device utilization summary
+	9.2) Partition Resource Summary
+	9.3) TIMING REPORT
+
+
+=========================================================================
+*                      Synthesis Options Summary                        *
+=========================================================================
+---- Source Parameters
+Input File Name                    : "top.prj"
+Input Format                       : mixed
+Ignore Synthesis Constraint File   : NO
+
+---- Target Parameters
+Output File Name                   : "top"
+Output Format                      : NGC
+Target Device                      : xc3s500e-4-fg320
+
+---- Source Options
+Top Module Name                    : top
+Automatic FSM Extraction           : YES
+FSM Encoding Algorithm             : Auto
+Safe Implementation                : No
+FSM Style                          : LUT
+RAM Extraction                     : Yes
+RAM Style                          : Auto
+ROM Extraction                     : Yes
+Mux Style                          : Auto
+Decoder Extraction                 : YES
+Priority Encoder Extraction        : Yes
+Shift Register Extraction          : YES
+Logical Shifter Extraction         : YES
+XOR Collapsing                     : YES
+ROM Style                          : Auto
+Mux Extraction                     : Yes
+Resource Sharing                   : YES
+Asynchronous To Synchronous        : NO
+Multiplier Style                   : Auto
+Automatic Register Balancing       : No
+
+---- Target Options
+Add IO Buffers                     : YES
+Global Maximum Fanout              : 100000
+Add Generic Clock Buffer(BUFG)     : 24
+Register Duplication               : YES
+Slice Packing                      : YES
+Optimize Instantiated Primitives   : NO
+Use Clock Enable                   : Yes
+Use Synchronous Set                : Yes
+Use Synchronous Reset              : Yes
+Pack IO Registers into IOBs        : Auto
+Equivalent register Removal        : YES
+
+---- General Options
+Optimization Goal                  : Speed
+Optimization Effort                : 1
+Keep Hierarchy                     : No
+Netlist Hierarchy                  : As_Optimized
+RTL Output                         : Yes
+Global Optimization                : AllClockNets
+Read Cores                         : YES
+Write Timing Constraints           : NO
+Cross Clock Analysis               : NO
+Hierarchy Separator                : /
+Bus Delimiter                      : <>
+Case Specifier                     : Maintain
+Slice Utilization Ratio            : 100
+BRAM Utilization Ratio             : 100
+Verilog 2001                       : YES
+Auto BRAM Packing                  : NO
+Slice Utilization Ratio Delta      : 5
+
+---- Other Options
+Cores Search Directories           : {"ipcore_dir"  }
+
+=========================================================================
+
+
+=========================================================================
+*                          HDL Compilation                              *
+=========================================================================
+Compiling vhdl file "ipcore_dir/output_image.vhd" in Library work.
+Architecture output_image_a of Entity output_image is up to date.
+Compiling vhdl file "ipcore_dir/input_image.vhd" in Library work.
+Architecture input_image_a of Entity input_image is up to date.
+Compiling verilog file "convolution_engine.v" in library work
+Compiling verilog file "top.v" in library work
+Module <convolution_engine> compiled
+Module <top> compiled
+No errors in compilation
+Analysis of file <"top.prj"> succeeded.
+ 
+
+=========================================================================
+*                     Design Hierarchy Analysis                         *
+=========================================================================
+Analyzing hierarchy for module <top> in library <work> with parameters.
+	H_BACK = "00000000000000000000000000110000"
+	H_FRONT = "00000000000000000000000000010000"
+	H_OFFSET = "00000000000000000000000100000000"
+	H_SYNC = "00000000000000000000000001100000"
+	H_TOTAL = "00000000000000000000001100100000"
+	H_VISIBLE = "00000000000000000000001010000000"
+	V_BACK = "00000000000000000000000000100001"
+	V_FRONT = "00000000000000000000000000001010"
+	V_OFFSET = "00000000000000000000000010110000"
+	V_SYNC = "00000000000000000000000000000010"
+	V_TOTAL = "00000000000000000000001000001101"
+	V_VISIBLE = "00000000000000000000000111100000"
+
+Analyzing hierarchy for module <convolution_engine> in library <work>.
+
+
+=========================================================================
+*                            HDL Analysis                               *
+=========================================================================
+Analyzing top module <top>.
+	H_BACK = 32'sb00000000000000000000000000110000
+	H_FRONT = 32'sb00000000000000000000000000010000
+	H_OFFSET = 32'sb00000000000000000000000100000000
+	H_SYNC = 32'sb00000000000000000000000001100000
+	H_TOTAL = 32'sb00000000000000000000001100100000
+	H_VISIBLE = 32'sb00000000000000000000001010000000
+	V_BACK = 32'sb00000000000000000000000000100001
+	V_FRONT = 32'sb00000000000000000000000000001010
+	V_OFFSET = 32'sb00000000000000000000000010110000
+	V_SYNC = 32'sb00000000000000000000000000000010
+	V_TOTAL = 32'sb00000000000000000000001000001101
+	V_VISIBLE = 32'sb00000000000000000000000111100000
+Module <top> is correct for synthesis.
+ 
+Analyzing module <convolution_engine> in library <work>.
+Module <convolution_engine> is correct for synthesis.
+ 
+
+=========================================================================
+*                           HDL Synthesis                               *
+=========================================================================
+
+Performing bidirectional port resolution...
+
+Synthesizing Unit <convolution_engine>.
+    Related source file is "convolution_engine.v".
+    Found 128x8-bit single-port RAM <Mram_line1> for signal <line1>.
+    Found 128x8-bit single-port RAM <Mram_line0> for signal <line0>.
+    Found 8-bit register for signal <out_pixel>.
+    Found 1-bit register for signal <we>.
+    Found 1-bit register for signal <done>.
+    Found 14-bit register for signal <in_addr>.
+    Found 14-bit register for signal <out_addr>.
+    Found 14-bit adder for signal <in_addr$add0000> created at line 110.
+    Found 14-bit adder for signal <out_addr$add0000> created at line 164.
+    Found 7-bit comparator greatequal for signal <out_addr$cmp_ge0000> created at line 150.
+    Found 7-bit comparator greatequal for signal <out_addr$cmp_ge0001> created at line 150.
+    Found 7-bit comparator less for signal <out_addr$cmp_lt0000> created at line 150.
+    Found 7-bit comparator less for signal <out_addr$cmp_lt0001> created at line 150.
+    Found 9-bit subtractor for signal <out_addr$sub0000> created at line 164.
+    Found 9-bit subtractor for signal <out_addr$sub0001> created at line 164.
+    Found 12x5-bit multiplier for signal <out_pixel$mult0000> created at line 158.
+    Found 8-bit register for signal <pixel_reg>.
+    Found 10-bit adder for signal <sum$addsub0002> created at line 64.
+    Found 11-bit adder for signal <sum$addsub0004> created at line 64.
+    Found 11-bit adder for signal <sum$addsub0005> created at line 64.
+    Found 11-bit adder for signal <sum$addsub0006> created at line 64.
+    Found 11-bit adder carry out for signal <sum$addsub0007>.
+    Found 8-bit adder carry out for signal <sum$addsub0008> created at line 64.
+    Found 9-bit adder carry out for signal <sum$addsub0009> created at line 64.
+    Found 10-bit adder carry out for signal <sum$addsub0010> created at line 64.
+    Found 8-bit register for signal <w00>.
+    Found 8-bit register for signal <w01>.
+    Found 8-bit register for signal <w02>.
+    Found 8-bit register for signal <w10>.
+    Found 8-bit register for signal <w11>.
+    Found 8-bit register for signal <w12>.
+    Found 8-bit register for signal <w20>.
+    Found 8-bit register for signal <w21>.
+    Found 8-bit register for signal <w22>.
+    Found 7-bit comparator greatequal for signal <we$cmp_ge0000> created at line 150.
+    Found 7-bit comparator greatequal for signal <we$cmp_ge0001> created at line 150.
+    Found 7-bit comparator less for signal <we$cmp_lt0000> created at line 150.
+    Found 7-bit comparator less for signal <we$cmp_lt0001> created at line 150.
+    Found 7-bit up counter for signal <x>.
+    Found 7-bit up counter for signal <y>.
+    Summary:
+	inferred   2 RAM(s).
+	inferred   2 Counter(s).
+	inferred 118 D-type flip-flop(s).
+	inferred  12 Adder/Subtractor(s).
+	inferred   1 Multiplier(s).
+	inferred   8 Comparator(s).
+Unit <convolution_engine> synthesized.
+
+
+Synthesizing Unit <top>.
+    Related source file is "top.v".
+WARNING:Xst:646 - Signal <vga_pixel<4:0>> is assigned but never used. This unconnected signal will be trimmed during the optimization process.
+    Found 1-bit register for signal <clk25>.
+    Found 10-bit up counter for signal <h_count>.
+    Found 10-bit comparator greatequal for signal <hsync$cmp_ge0000> created at line 153.
+    Found 10-bit comparator less for signal <hsync$cmp_lt0000> created at line 153.
+    Found 10-bit comparator greatequal for signal <image_on$cmp_ge0000> created at line 172.
+    Found 10-bit comparator greatequal for signal <image_on$cmp_ge0001> created at line 172.
+    Found 10-bit comparator less for signal <image_on$cmp_lt0000> created at line 172.
+    Found 10-bit comparator less for signal <image_on$cmp_lt0001> created at line 172.
+    Found 7-bit subtractor for signal <img_y>.
+    Found 10-bit up counter for signal <v_count>.
+    Found 14-bit adder for signal <vga_addr>.
+    Found 10-bit comparator greatequal for signal <vsync$cmp_ge0000> created at line 156.
+    Found 10-bit comparator less for signal <vsync$cmp_lt0000> created at line 156.
+    Summary:
+	inferred   2 Counter(s).
+	inferred   1 D-type flip-flop(s).
+	inferred   2 Adder/Subtractor(s).
+	inferred   8 Comparator(s).
+Unit <top> synthesized.
+
+
+=========================================================================
+HDL Synthesis Report
+
+Macro Statistics
+# RAMs                                                 : 2
+ 128x8-bit single-port RAM                             : 2
+# Multipliers                                          : 1
+ 12x5-bit multiplier                                   : 1
+# Adders/Subtractors                                   : 14
+ 10-bit adder                                          : 1
+ 10-bit adder carry out                                : 1
+ 11-bit adder                                          : 3
+ 11-bit adder carry out                                : 1
+ 14-bit adder                                          : 3
+ 7-bit subtractor                                      : 1
+ 8-bit adder carry out                                 : 1
+ 9-bit adder carry out                                 : 1
+ 9-bit subtractor                                      : 2
+# Counters                                             : 4
+ 10-bit up counter                                     : 2
+ 7-bit up counter                                      : 2
+# Registers                                            : 16
+ 1-bit register                                        : 3
+ 14-bit register                                       : 2
+ 8-bit register                                        : 11
+# Comparators                                          : 16
+ 10-bit comparator greatequal                          : 4
+ 10-bit comparator less                                : 4
+ 7-bit comparator greatequal                           : 4
+ 7-bit comparator less                                 : 4
+
+=========================================================================
+
+=========================================================================
+*                       Advanced HDL Synthesis                          *
+=========================================================================
+
+Reading core <ipcore_dir/input_image.ngc>.
+Reading core <ipcore_dir/output_image.ngc>.
+Loading core <input_image> for timing and area information for instance <input_bram>.
+Loading core <output_image> for timing and area information for instance <output_bram>.
+
+Synthesizing (advanced) Unit <convolution_engine>.
+INFO:Xst:3217 - HDL ADVISOR - Register <w02> currently described with an asynchronous reset, could be combined with distributed RAM <Mram_line1> for implementation on block RAM resources if you made this reset synchronous instead.
+    -----------------------------------------------------------------------
+    | ram_type           | Distributed                         |          |
+    -----------------------------------------------------------------------
+    | Port A                                                              |
+    |     aspect ratio   | 128-word x 8-bit                    |          |
+    |     clkA           | connected to signal <clk>           | rise     |
+    |     weA            | connected to signal <_and0000>      | high     |
+    |     addrA          | connected to signal <x>             |          |
+    |     diA            | connected to internal node          |          |
+    |     doA            | connected to internal node          |          |
+    -----------------------------------------------------------------------
+INFO:Xst:3218 - HDL ADVISOR - The RAM <Mram_line1> will be implemented on LUTs either because you have described an asynchronous read or because of currently unsupported block RAM features. If you have described an asynchronous read, making it synchronous would allow you to take advantage of available block RAM resources, for optimized device usage and improved timings. Please refer to your documentation for coding guidelines.
+INFO:Xst:3218 - HDL ADVISOR - The RAM <Mram_line0> will be implemented on LUTs either because you have described an asynchronous read or because of currently unsupported block RAM features. If you have described an asynchronous read, making it synchronous would allow you to take advantage of available block RAM resources, for optimized device usage and improved timings. Please refer to your documentation for coding guidelines.
+    -----------------------------------------------------------------------
+    | ram_type           | Distributed                         |          |
+    -----------------------------------------------------------------------
+    | Port A                                                              |
+    |     aspect ratio   | 128-word x 8-bit                    |          |
+    |     clkA           | connected to signal <clk>           | rise     |
+    |     weA            | connected to signal <_and0000>      | high     |
+    |     addrA          | connected to signal <x>             |          |
+    |     diA            | connected to signal <pixel_reg>     |          |
+    |     doA            | connected to internal node          |          |
+    -----------------------------------------------------------------------
+Unit <convolution_engine> synthesized (advanced).
+
+=========================================================================
+Advanced HDL Synthesis Report
+
+Macro Statistics
+# RAMs                                                 : 2
+ 128x8-bit single-port distributed RAM                 : 2
+# Multipliers                                          : 1
+ 12x5-bit multiplier                                   : 1
+# Adders/Subtractors                                   : 14
+ 10-bit adder                                          : 1
+ 10-bit adder carry out                                : 1
+ 11-bit adder                                          : 3
+ 11-bit adder carry out                                : 1
+ 14-bit adder                                          : 3
+ 7-bit subtractor                                      : 2
+ 8-bit adder carry out                                 : 1
+ 9-bit adder carry out                                 : 1
+ 9-bit subtractor                                      : 1
+# Counters                                             : 4
+ 10-bit up counter                                     : 2
+ 7-bit up counter                                      : 2
+# Registers                                            : 119
+ Flip-Flops                                            : 119
+# Comparators                                          : 16
+ 10-bit comparator greatequal                          : 4
+ 10-bit comparator less                                : 4
+ 7-bit comparator greatequal                           : 4
+ 7-bit comparator less                                 : 4
+
+=========================================================================
+
+=========================================================================
+*                         Low Level Synthesis                           *
+=========================================================================
+
+Optimizing unit <top> ...
+
+Optimizing unit <convolution_engine> ...
+
+Mapping all equations...
+Building and optimizing final netlist ...
+Found area constraint ratio of 100 (+ 5) on block top, actual ratio is 4.
+
+Final Macro Processing ...
+
+=========================================================================
+Final Register Report
+
+Macro Statistics
+# Registers                                            : 153
+ Flip-Flops                                            : 153
+
+=========================================================================
+
+=========================================================================
+*                           Partition Report                            *
+=========================================================================
+
+Partition Implementation Status
+-------------------------------
+
+  No Partitions were found in this design.
+
+-------------------------------
+
+=========================================================================
+*                            Final Report                               *
+=========================================================================
+Final Results
+RTL Top Level Output File Name     : top.ngr
+Top Level Output File Name         : top
+Output Format                      : NGC
+Optimization Goal                  : Speed
+Keep Hierarchy                     : No
+
+Design Statistics
+# IOs                              : 12
+
+Cell Usage :
+# BELS                             : 468
+#      GND                         : 3
+#      INV                         : 5
+#      LUT1                        : 28
+#      LUT2                        : 83
+#      LUT3                        : 65
+#      LUT4                        : 71
+#      MUXCY                       : 91
+#      MUXF5                       : 22
+#      VCC                         : 3
+#      XORCY                       : 97
+# FlipFlops/Latches                : 153
+#      FDC                         : 10
+#      FDCE                        : 142
+#      FDR                         : 1
+# RAMS                             : 80
+#      RAM32X1S                    : 64
+#      RAMB16_S1_S1                : 16
+# Clock Buffers                    : 2
+#      BUFG                        : 1
+#      BUFGP                       : 1
+# IO Buffers                       : 11
+#      IBUF                        : 1
+#      OBUF                        : 10
+# MULTs                            : 1
+#      MULT18X18SIO                : 1
+=========================================================================
+
+Device utilization summary:
+---------------------------
+
+Selected Device : 3s500efg320-4 
+
+ Number of Slices:                      208  out of   4656     4%  
+ Number of Slice Flip Flops:            153  out of   9312     1%  
+ Number of 4 input LUTs:                380  out of   9312     4%  
+    Number used as logic:               252
+    Number used as RAMs:                128
+ Number of IOs:                          12
+ Number of bonded IOBs:                  12  out of    232     5%  
+ Number of BRAMs:                        16  out of     20    80%  
+ Number of MULT18X18SIOs:                 1  out of     20     5%  
+ Number of GCLKs:                         2  out of     24     8%  
+
+---------------------------
+Partition Resource Summary:
+---------------------------
+
+  No Partitions were found in this design.
+
+---------------------------
+
+
+=========================================================================
+TIMING REPORT
+
+NOTE: THESE TIMING NUMBERS ARE ONLY A SYNTHESIS ESTIMATE.
+      FOR ACCURATE TIMING INFORMATION PLEASE REFER TO THE TRACE REPORT
+      GENERATED AFTER PLACE-and-ROUTE.
+
+Clock Information:
+------------------
+-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+-------+
+Clock Signal                       | Clock buffer(FF name)                                                                                                             | Load  |
+-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+-------+
+clk                                | BUFGP                                                                                                                             | 205   |
+input_bram/N1                      | NONE(input_bram/U0/xst_blk_mem_generator/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/s3_init.ram/dpram.dp1x1.ram)   | 8     |
+clk251                             | BUFG                                                                                                                              | 28    |
+output_bram/N1                     | NONE(output_bram/U0/xst_blk_mem_generator/gnativebmg.native_blk_mem_gen/valid.cstr/ramloop[7].ram.r/s3_noinit.ram/dpram.dp1x1.ram)| 8     |
+-----------------------------------+-----------------------------------------------------------------------------------------------------------------------------------+-------+
+INFO:Xst:2169 - HDL ADVISOR - Some clock signals were not automatically buffered by XST with BUFG/BUFR resources. Please use the buffer_type constraint in order to insert these buffers to the clock signals to help prevent skew problems.
+
+Asynchronous Control Signals Information:
+----------------------------------------
+-----------------------------------+------------------------+-------+
+Control Signal                     | Buffer(FF name)        | Load  |
+-----------------------------------+------------------------+-------+
+rst                                | IBUF                   | 152   |
+-----------------------------------+------------------------+-------+
+
+Timing Summary:
+---------------
+Speed Grade: -4
+
+   Minimum period: 24.767ns (Maximum Frequency: 40.376MHz)
+   Minimum input arrival time before clock: 4.653ns
+   Maximum output required time after clock: 9.313ns
+   Maximum combinational path delay: No path found
+
+Timing Detail:
+--------------
+All values displayed in nanoseconds (ns)
+
+=========================================================================
+Timing constraint: Default period analysis for Clock 'clk'
+  Clock period: 24.767ns (frequency: 40.376MHz)
+  Total number of paths / destination ports: 12590301 / 824
+-------------------------------------------------------------------------
+Delay:               24.767ns (Levels of Logic = 24)
+  Source:            conv/w00_0 (FF)
+  Destination:       conv/out_pixel_7 (FF)
+  Source Clock:      clk rising
+  Destination Clock: clk rising
+
+  Data Path: conv/w00_0 to conv/out_pixel_7
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDCE:C->Q             1   0.591   0.595  conv/w00_0 (conv/w00_0)
+     LUT2:I0->O            1   0.704   0.000  conv/Madd_sum_addsub0008_lut<0> (conv/Madd_sum_addsub0008_lut<0>)
+     MUXCY:S->O            1   0.464   0.000  conv/Madd_sum_addsub0008_cy<0> (conv/Madd_sum_addsub0008_cy<0>)
+     MUXCY:CI->O           1   0.059   0.000  conv/Madd_sum_addsub0008_cy<1> (conv/Madd_sum_addsub0008_cy<1>)
+     MUXCY:CI->O           1   0.059   0.000  conv/Madd_sum_addsub0008_cy<2> (conv/Madd_sum_addsub0008_cy<2>)
+     XORCY:CI->O           1   0.804   0.499  conv/Madd_sum_addsub0008_xor<3> (conv/sum_addsub0008<3>)
+     LUT2:I1->O            1   0.704   0.000  conv/Madd_sum_addsub0009_lut<3> (conv/Madd_sum_addsub0009_lut<3>)
+     MUXCY:S->O            1   0.464   0.000  conv/Madd_sum_addsub0009_cy<3> (conv/Madd_sum_addsub0009_cy<3>)
+     XORCY:CI->O           1   0.804   0.499  conv/Madd_sum_addsub0009_xor<4> (conv/sum_addsub0009<4>)
+     LUT2:I1->O            1   0.704   0.000  conv/Madd_sum_addsub0002_lut<4> (conv/Madd_sum_addsub0002_lut<4>)
+     MUXCY:S->O            1   0.464   0.000  conv/Madd_sum_addsub0002_cy<4> (conv/Madd_sum_addsub0002_cy<4>)
+     XORCY:CI->O           1   0.804   0.499  conv/Madd_sum_addsub0002_xor<5> (conv/sum_addsub0002<5>)
+     LUT2:I1->O            1   0.704   0.000  conv/Madd_sum_addsub0010_lut<5> (conv/Madd_sum_addsub0010_lut<5>)
+     MUXCY:S->O            1   0.464   0.000  conv/Madd_sum_addsub0010_cy<5> (conv/Madd_sum_addsub0010_cy<5>)
+     XORCY:CI->O           3   0.804   0.566  conv/Madd_sum_addsub0010_xor<6> (conv/sum_addsub0010<6>)
+     LUT3:I2->O            0   0.704   0.000  conv/Madd_sum_addsub0005C51 (conv/Madd_sum_addsub0005C5)
+     MUXCY:DI->O           1   0.888   0.000  conv/Madd_sum_addsub0005_Madd_cy<7> (conv/Madd_sum_addsub0005_Madd_cy<7>)
+     XORCY:CI->O           1   0.804   0.595  conv/Madd_sum_addsub0005_Madd_xor<8> (conv/sum_addsub0005<8>)
+     LUT1:I0->O            1   0.704   0.000  conv/Madd_sum_addsub0006_cy<8>_rt (conv/Madd_sum_addsub0006_cy<8>_rt)
+     MUXCY:S->O            1   0.464   0.000  conv/Madd_sum_addsub0006_cy<8> (conv/Madd_sum_addsub0006_cy<8>)
+     XORCY:CI->O           1   0.804   0.595  conv/Madd_sum_addsub0006_xor<9> (conv/sum_addsub0006<9>)
+     LUT1:I0->O            1   0.704   0.000  conv/Madd_sum_addsub0007_cy<9>_rt (conv/Madd_sum_addsub0007_cy<9>_rt)
+     MUXCY:S->O            1   0.464   0.000  conv/Madd_sum_addsub0007_cy<9> (conv/Madd_sum_addsub0007_cy<9>)
+     XORCY:CI->O           1   0.804   0.420  conv/Madd_sum_addsub0007_xor<10> (conv/sum<10>)
+     MULT18X18SIO:A10->P15    1   4.834   0.420  conv/Mmult_out_pixel_mult0000 (conv/out_pixel_mult0000<15>)
+     FDCE:D                    0.308          conv/out_pixel_7
+    ----------------------------------------
+    Total                     24.767ns (20.079ns logic, 4.688ns route)
+                                       (81.1% logic, 18.9% route)
+
+=========================================================================
+Timing constraint: Default period analysis for Clock 'clk251'
+  Clock period: 5.401ns (frequency: 185.151MHz)
+  Total number of paths / destination ports: 562 / 142
+-------------------------------------------------------------------------
+Delay:               5.401ns (Levels of Logic = 8)
+  Source:            v_count_4 (FF)
+  Destination:       v_count_9 (FF)
+  Source Clock:      clk251 rising
+  Destination Clock: clk251 rising
+
+  Data Path: v_count_4 to v_count_9
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDCE:C->Q             9   0.591   0.995  v_count_4 (v_count_4)
+     LUT1:I0->O            1   0.704   0.000  Mcount_v_count_cy<4>_rt (Mcount_v_count_cy<4>_rt)
+     MUXCY:S->O            1   0.464   0.000  Mcount_v_count_cy<4> (Mcount_v_count_cy<4>)
+     MUXCY:CI->O           1   0.059   0.000  Mcount_v_count_cy<5> (Mcount_v_count_cy<5>)
+     MUXCY:CI->O           1   0.059   0.000  Mcount_v_count_cy<6> (Mcount_v_count_cy<6>)
+     MUXCY:CI->O           1   0.059   0.000  Mcount_v_count_cy<7> (Mcount_v_count_cy<7>)
+     MUXCY:CI->O           0   0.059   0.000  Mcount_v_count_cy<8> (Mcount_v_count_cy<8>)
+     XORCY:CI->O           1   0.804   0.595  Mcount_v_count_xor<9> (Result<9>1)
+     LUT2:I0->O            1   0.704   0.000  Mcount_v_count_eqn_91 (Mcount_v_count_eqn_9)
+     FDCE:D                    0.308          v_count_9
+    ----------------------------------------
+    Total                      5.401ns (3.811ns logic, 1.590ns route)
+                                       (70.6% logic, 29.4% route)
+
+=========================================================================
+Timing constraint: Default OFFSET IN BEFORE for Clock 'clk'
+  Total number of paths / destination ports: 64 / 64
+-------------------------------------------------------------------------
+Offset:              4.653ns (Levels of Logic = 2)
+  Source:            rst (PAD)
+  Destination:       conv/Mram_line132 (RAM)
+  Destination Clock: clk rising
+
+  Data Path: rst to conv/Mram_line132
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     IBUF:I->O           156   1.218   1.305  rst_IBUF (rst_IBUF)
+     LUT4:I3->O           16   0.704   1.034  conv/write_ctrl7 (conv/write_ctrl3)
+     RAM32X1S:WE               0.392          conv/Mram_line04
+    ----------------------------------------
+    Total                      4.653ns (2.314ns logic, 2.339ns route)
+                                       (49.7% logic, 50.3% route)
+
+=========================================================================
+Timing constraint: Default OFFSET OUT AFTER for Clock 'clk251'
+  Total number of paths / destination ports: 102 / 10
+-------------------------------------------------------------------------
+Offset:              8.794ns (Levels of Logic = 5)
+  Source:            h_count_9 (FF)
+  Destination:       blue<1> (PAD)
+  Source Clock:      clk251 rising
+
+  Data Path: h_count_9 to blue<1>
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDC:C->Q              4   0.591   0.762  h_count_9 (h_count_9)
+     LUT4:I0->O            1   0.704   0.000  green<1>262_SW01 (green<1>262_SW0)
+     MUXF5:I0->O           1   0.321   0.595  green<1>262_SW0_f5 (N39)
+     LUT4:I0->O            3   0.704   0.610  green<1>262 (green<1>_bdd0)
+     LUT2:I1->O            3   0.704   0.531  green<2>11 (green_2_OBUF)
+     OBUF:I->O                 3.272          blue_1_OBUF (blue<1>)
+    ----------------------------------------
+    Total                      8.794ns (6.296ns logic, 2.498ns route)
+                                       (71.6% logic, 28.4% route)
+
+=========================================================================
+Timing constraint: Default OFFSET OUT AFTER for Clock 'clk'
+  Total number of paths / destination ports: 8 / 8
+-------------------------------------------------------------------------
+Offset:              9.313ns (Levels of Logic = 5)
+  Source:            conv/done (FF)
+  Destination:       blue<1> (PAD)
+  Source Clock:      clk rising
+
+  Data Path: conv/done to blue<1>
+                                Gate     Net
+    Cell:in->out      fanout   Delay   Delay  Logical Name (Net Name)
+    ----------------------------------------  ------------
+     FDCE:C->Q            23   0.591   1.281  conv/done (conv/done)
+     LUT4:I1->O            1   0.704   0.000  green<1>262_SW01 (green<1>262_SW0)
+     MUXF5:I0->O           1   0.321   0.595  green<1>262_SW0_f5 (N39)
+     LUT4:I0->O            3   0.704   0.610  green<1>262 (green<1>_bdd0)
+     LUT2:I1->O            3   0.704   0.531  green<2>11 (green_2_OBUF)
+     OBUF:I->O                 3.272          blue_1_OBUF (blue<1>)
+    ----------------------------------------
+    Total                      9.313ns (6.296ns logic, 3.017ns route)
+                                       (67.6% logic, 32.4% route)
+
+=========================================================================
+
+
+Total REAL time to Xst completion: 4.00 secs
+Total CPU time to Xst completion: 3.89 secs
+ 
+--> 
+
+Total memory usage is 243676 kilobytes
+
+Number of errors   :    0 (   0 filtered)
+Number of warnings :    1 (   0 filtered)
+Number of infos    :    4 (   0 filtered)
+

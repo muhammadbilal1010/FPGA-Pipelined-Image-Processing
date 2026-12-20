@@ -157,7 +157,19 @@ The report's critical analysis describes stepwise debugging, each stage verified
 2. An image read from BRAM and displayed, proving memory initialisation and addressing.
 3. The convolution engine and kernel integrated, producing the processed output.
 
-No simulation testbench was part of the submitted project, so none is claimed here; verification was on hardware, stage by stage.
+No simulation testbench was part of the submitted project; verification then was on hardware, stage by stage.
+
+### Simulation verification (added after submission)
+
+A self-checking testbench in [`sim/`](sim/) was added later, running the committed `rtl/convolution_engine.v` unmodified against a Python golden model of the same 3×3 average, including the `(sum * 28) >> 8` approximation. The input BRAM is modelled with its real one-cycle synchronous-read latency, initialised from this repository's own COE file.
+
+- `done` after exactly **16,384 cycles** — one 128×128 pass, confirming one pixel per clock by measurement
+- **15,376 writes to 15,376 unique addresses**, no address written twice
+- Convolution arithmetic **100.00% exact: 14,880/14,880 pixels, zero error** — at a measured **4-column rightward offset**. The 4-cycle pipeline lag (address register, BRAM read, `pixel_reg`, output register) is not matched in the write address, so the filtered image lands four columns right of its address; rows are perfectly aligned. This is separate from the hardware striping above.
+
+![Input, golden model and RTL output](sim/verification_triptych.png)
+
+*Input | Python golden model | RTL output (red = unwritten border). Full run output in [`sim/verification_summary.txt`](sim/verification_summary.txt); analysis in [`results.md`](results.md).*
 
 ## How to run it in Xilinx ISE
 
@@ -203,7 +215,7 @@ Generated ISE output — bitstream, netlists, place-and-route databases, caches,
 - **Selectable kernels:** the window and adder tree generalise directly to sharpen, Sobel/Prewitt edge detection and Gaussian blur by adding coefficients and signed arithmetic.
 - **Exact scaling:** a closer ÷9 constant, or a 3×3 kernel normalised by 8 or 16, removes the ≈1.6% brightness offset.
 - **Larger and colour images:** 128×128 grayscale is set by on-chip BRAM; external SDRAM or a streaming camera input would lift both limits, and three channels would triple the line buffers.
-- **Simulation:** a self-checking testbench comparing the RTL against a Python/MATLAB reference convolution, pixel by pixel.
+- **Address alignment:** delay the write address/valid path by the measured 4-cycle pipeline lag (see Simulation verification), or subtract the lag and flush the scan so the rightmost centres are written. The testbench in `sim/` already checks this pixel by pixel.
 
 ## Author
 

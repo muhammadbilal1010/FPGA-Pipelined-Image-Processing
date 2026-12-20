@@ -1,0 +1,5 @@
+written region compared : 15376 pixels (rows/cols 1..124)
+zero offset             : 1634/15376 exact (10.63%), MAE 15.123, max err 231
+best offset (dr=+0, dc=-4) : 14880/14880 exact (100.00%), MAE 0.000, max err 0
+meaning: rtl_output[r][c] equals the golden 3x3 average centred at (r+0, c-4)
+unknown (x/z) pixels    : 1 at [(1, 1)]

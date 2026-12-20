@@ -63,3 +63,8 @@ planAhead_run_*/
 *.debug
 tmp/
 __pycache__/
+
+# Simulation artefacts
+sim/*.hex
+sim/*.vvp
+sim/__pycache__/

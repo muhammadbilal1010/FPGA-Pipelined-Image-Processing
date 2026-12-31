@@ -217,6 +217,12 @@ Generated ISE output — bitstream, netlists, place-and-route databases, caches,
 - **Larger and colour images:** 128×128 grayscale is set by on-chip BRAM; external SDRAM or a streaming camera input would lift both limits, and three channels would triple the line buffers.
 - **Address alignment:** delay the write address/valid path by the measured 4-cycle pipeline lag (see Simulation verification), or subtract the lag and flush the scan so the rightmost centres are written. The testbench in `sim/` already checks this pixel by pixel.
 
+## FAQ
+
+Common questions — the ~1.6% brightness offset, the unwritten border, the
+4-column simulation offset, the hardware striping, using your own image, and
+other kernels — are answered in [`docs/FAQ.md`](docs/FAQ.md).
+
 ## Author
 
 **Muhammad Bilal** — Computer Engineering, COMSATS University Islamabad. Digital System Design lab project, May 2026. The full project report is included at [docs/FPGA_Pipelined_Image_Processing_Report.pdf](docs/FPGA_Pipelined_Image_Processing_Report.pdf), and all figures in this README are from that report.
